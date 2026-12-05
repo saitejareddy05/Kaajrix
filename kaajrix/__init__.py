@@ -1,0 +1,2 @@
+"""Kaajrix: open-source AI job application assistant."""
+__version__ = "0.1.0"
