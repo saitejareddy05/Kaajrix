@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from . import config
+from .db import init_db
 from .profile.parser import parse_resume
 
 
@@ -25,6 +26,12 @@ def cmd_parse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_init_db(args: argparse.Namespace) -> int:
+    init_db()
+    print(f"Database ready at {config.DB_PATH}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="kaajrix")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -34,6 +41,9 @@ def main() -> int:
     p_parse.add_argument("--out", help="Output JSON path (default: data/master_profile.json)")
     p_parse.add_argument("--model", help="Ollama model name (default from config)")
     p_parse.set_defaults(func=cmd_parse)
+
+    p_db = sub.add_parser("init-db", help="Create the SQLite database and tables")
+    p_db.set_defaults(func=cmd_init_db)
 
     args = parser.parse_args()
     return args.func(args)

@@ -37,7 +37,7 @@ def test_fabricated_facts_are_flagged():
 
 
 def test_extract_text_from_pdf(tmp_path):
-    pdf = tmp_path / "r.pdf"
+    pdf = tmp_path / "Resume.pdf"
     doc = pymupdf.open()
     doc.new_page().insert_text((72, 72), "Asha Rao - Python developer")
     doc.save(pdf)
