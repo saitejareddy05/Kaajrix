@@ -5,6 +5,7 @@ letter to each job description, and fills applications like a human would,
 asking you whenever it is unsure. Local-first, free, no cloud required.
 
 **Status:** Day 1, master profile + resume parser.
+            Day 2, SQLite and master profile
 
 ## Setup (Windows PowerShell)
 
